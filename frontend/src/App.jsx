@@ -5,8 +5,9 @@ import TransactionForm from "./components/TransactionForm";
 import TransactionList from "./components/TransactionList";
 import "./App.css";
 
-// Using Vite proxy -> forwards /api to http://localhost:5000/api
-const API_URL = "/api/transactions";
+// Uses VITE_API_URL in production (Vercel), falls back to Vite proxy locally
+const BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API_URL = `${BASE_URL}/api/transactions`;
 
 function App() {
   const [transactions, setTransactions] = useState([]);

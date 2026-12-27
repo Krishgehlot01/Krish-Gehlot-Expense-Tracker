@@ -27,7 +27,6 @@ mongoose
   .connect(MONGO_URI)
   .then(() => {
     console.log("MongoDB connected successfully!");
-    console.log("Database:", MONGO_URI);
     app.listen(PORT, () => {
       console.log(`Server is running on http://localhost:${PORT}`);
     });
